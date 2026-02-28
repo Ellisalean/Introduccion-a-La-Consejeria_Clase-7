@@ -27,7 +27,15 @@ export type SlideType =
   | 'pyramid-reveal'
   | 'internal-switch'
   | 'flashcards'
-  | 'responsibility-circle';
+  | 'responsibility-circle'
+  | 'trivia-quiz';
+
+export interface TriviaQuestion {
+  question: string;
+  options: string[];
+  correctAnswerIndex: number;
+  explanation: string;
+}
 
 export interface InternalSwitchData {
   situation: string;
@@ -124,6 +132,7 @@ export interface Slide {
   bullets?: string[];
   mirrorCases?: MirrorCase[];
   switchData?: InternalSwitchData;
+  trivia?: TriviaQuestion[];
   interaction?: {
     type: 'click-reveal' | 'multiple-choice' | 'decision' | 'input' | 'matching' | 'side-reveal' | 'grid-cards' | 'stepped-reveal' | 'hotspots' | 'internal-slider' | 'menu-reveal' | 'drag-drop' | 'visual-selector' | 'embed-video' | 'flashcards' | 'pyramid';
     options?: SlideOption[];

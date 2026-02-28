@@ -35,6 +35,13 @@ const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
   const [switchChoice, setSwitchChoice] = useState<'deficit' | 'expression' | null>(null);
   const [showSwitchSuccess, setShowSwitchSuccess] = useState(false);
 
+  // States for Trivia Quiz
+  const [triviaIdx, setTriviaIdx] = useState(0);
+  const [triviaSelectedOpt, setTriviaSelectedOpt] = useState<number | null>(null);
+  const [triviaScore, setTriviaScore] = useState(0);
+  const [showTriviaFeedback, setShowTriviaFeedback] = useState(false);
+  const [showTriviaResults, setShowTriviaResults] = useState(false);
+
   useEffect(() => {
     // Reset all internal states when slide changes
     const itemsCount = slide.interaction?.revealItems?.length || 0;
@@ -63,6 +70,13 @@ const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
     setSwitchStep(0);
     setSwitchChoice(null);
     setShowSwitchSuccess(false);
+
+    // Reset Trivia Quiz
+    setTriviaIdx(0);
+    setTriviaSelectedOpt(null);
+    setTriviaScore(0);
+    setShowTriviaFeedback(false);
+    setShowTriviaResults(false);
   }, [currentSlideIndex, slide.id, slide.type, slide.interaction?.revealItems?.length]);
 
   const renderIcon = (iconName: string, size = 24) => {
@@ -450,6 +464,175 @@ const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
               </div>
             )}
          </div>
+      </div>
+    );
+  }
+
+  // --- Trivia Quiz Slide Rendering Logic ---
+  if (slide.type === 'trivia-quiz' && slide.trivia) {
+    const currentQuestion = slide.trivia[triviaIdx];
+    const isLastQuestion = triviaIdx === slide.trivia.length - 1;
+    const isPerfect = triviaScore === slide.trivia.length;
+    const isGood = triviaScore >= slide.trivia.length / 2;
+
+    const handleTriviaSubmit = (idx: number) => {
+      setTriviaSelectedOpt(idx);
+      setShowTriviaFeedback(true);
+      if (idx === currentQuestion.correctAnswerIndex) {
+        setTriviaScore(prev => prev + 1);
+      }
+    };
+
+    const handleTriviaNext = () => {
+      if (isLastQuestion) {
+        setShowTriviaResults(true);
+        markSlideComplete(currentSlideIndex);
+      } else {
+        setTriviaIdx(prev => prev + 1);
+        setTriviaSelectedOpt(null);
+        setShowTriviaFeedback(false);
+      }
+    };
+
+    const handleTriviaRestart = () => {
+      setTriviaIdx(0);
+      setTriviaSelectedOpt(null);
+      setTriviaScore(0);
+      setShowTriviaFeedback(false);
+      setShowTriviaResults(false);
+    };
+
+    return (
+      <div className="h-full w-full flex flex-col items-center justify-center p-8 lg:p-12 bg-[#0c0d12]">
+        <div className="max-w-4xl w-full space-y-8">
+          <div className="text-center space-y-4">
+            <div className="inline-block p-4 bg-white/5 rounded-2xl border border-white/10 mb-4">
+              {renderIcon(slide.visual.source, 40)}
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-black text-white uppercase tracking-tighter">{slide.title}</h2>
+            <p className="text-xl text-slate-400 font-light">{slide.subtitle}</p>
+          </div>
+
+          {!showTriviaResults ? (
+            <div className="bg-white/5 border border-white/10 rounded-[3rem] p-8 lg:p-12 space-y-8 animate-in fade-in zoom-in-95 duration-500">
+              <div className="flex justify-between items-center text-sm font-bold tracking-widest uppercase text-slate-500">
+                <span>Pregunta {triviaIdx + 1} de {slide.trivia.length}</span>
+                <span>Puntuación: {triviaScore}</span>
+              </div>
+              
+              <h3 className="text-2xl lg:text-3xl font-light text-white leading-relaxed text-center">
+                {currentQuestion.question}
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {currentQuestion.options.map((opt, idx) => {
+                  const isSelected = triviaSelectedOpt === idx;
+                  const isCorrect = idx === currentQuestion.correctAnswerIndex;
+                  const showCorrect = showTriviaFeedback && isCorrect;
+                  const showIncorrect = showTriviaFeedback && isSelected && !isCorrect;
+                  
+                  let buttonClass = "p-6 rounded-2xl border-2 text-left transition-all duration-300 font-medium text-lg ";
+                  
+                  if (!showTriviaFeedback) {
+                    buttonClass += "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:border-white/20";
+                  } else if (showCorrect) {
+                    buttonClass += "border-green-500 bg-green-500/20 text-green-100 shadow-[0_0_30px_rgba(34,197,94,0.2)]";
+                  } else if (showIncorrect) {
+                    buttonClass += "border-red-500 bg-red-500/20 text-red-100";
+                  } else {
+                    buttonClass += "border-white/5 bg-white/5 text-slate-600 opacity-50";
+                  }
+
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => !showTriviaFeedback && handleTriviaSubmit(idx)}
+                      disabled={showTriviaFeedback}
+                      className={buttonClass}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>{opt}</span>
+                        {showCorrect && <LucideIcons.CheckCircle2 className="text-green-500" size={24} />}
+                        {showIncorrect && <LucideIcons.XCircle className="text-red-500" size={24} />}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {showTriviaFeedback && (
+                <div className="mt-8 p-6 rounded-2xl bg-white/5 border border-white/10 animate-in slide-in-from-bottom-4 duration-500">
+                  <div className="flex items-start gap-4">
+                    <div className={`p-3 rounded-full ${triviaSelectedOpt === currentQuestion.correctAnswerIndex ? 'bg-green-500/20 text-green-500' : 'bg-red-500/20 text-red-500'}`}>
+                      {triviaSelectedOpt === currentQuestion.correctAnswerIndex ? <LucideIcons.Check size={24} /> : <LucideIcons.X size={24} />}
+                    </div>
+                    <div>
+                      <h4 className={`text-lg font-bold uppercase tracking-wider mb-2 ${triviaSelectedOpt === currentQuestion.correctAnswerIndex ? 'text-green-500' : 'text-red-500'}`}>
+                        {triviaSelectedOpt === currentQuestion.correctAnswerIndex ? '¡Correcto!' : 'Incorrecto'}
+                      </h4>
+                      <p className="text-slate-300 leading-relaxed">{currentQuestion.explanation}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex justify-end">
+                    <button
+                      onClick={handleTriviaNext}
+                      className="px-8 py-4 bg-white text-black rounded-full font-black uppercase text-sm tracking-widest hover:bg-slate-200 transition-colors flex items-center gap-2"
+                    >
+                      {isLastQuestion ? 'Ver Resultados' : 'Siguiente Pregunta'}
+                      <LucideIcons.ArrowRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="bg-white/5 border border-white/10 rounded-[3rem] p-12 text-center space-y-8 animate-in zoom-in-95 duration-700">
+              <div className="inline-block p-6 rounded-full bg-white/5 border border-white/10">
+                {isPerfect ? (
+                  <LucideIcons.Trophy size={64} className="text-yellow-500" />
+                ) : isGood ? (
+                  <LucideIcons.Star size={64} className="text-blue-500" />
+                ) : (
+                  <LucideIcons.Target size={64} className="text-slate-400" />
+                )}
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-4xl font-black text-white uppercase tracking-tighter">
+                  Resultados del Repaso
+                </h3>
+                <p className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500">
+                  {triviaScore} / {slide.trivia.length}
+                </p>
+              </div>
+
+              <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
+                {isPerfect 
+                  ? "¡Excelente! Has demostrado un dominio completo de los conceptos de esta lección. Estás listo para aplicar estos principios bíblicos."
+                  : isGood 
+                  ? "¡Buen trabajo! Has comprendido la mayoría de los conceptos clave. Un pequeño repaso te ayudará a consolidar el aprendizaje."
+                  : "Este es un material profundo y requiere tiempo para asimilarse. Te animamos a repasar la lección nuevamente para fortalecer tu comprensión de estos principios vitales."}
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                <button
+                  onClick={handleTriviaRestart}
+                  className="px-8 py-4 bg-white/10 text-white border border-white/20 rounded-full font-bold uppercase text-sm tracking-widest hover:bg-white/20 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                >
+                  <LucideIcons.RotateCcw size={18} />
+                  Reiniciar Trivia
+                </button>
+                <button
+                  onClick={() => { markSlideComplete(currentSlideIndex); nextSlide(); }}
+                  className="px-8 py-4 bg-white text-black rounded-full font-black uppercase text-sm tracking-widest hover:bg-slate-200 transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+                >
+                  Continuar
+                  <LucideIcons.ArrowRight size={18} />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     );
   }

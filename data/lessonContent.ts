@@ -5,7 +5,7 @@ export const COUNSELING_LESSON: Lesson = {
   id: 'clase-7-problemas-2',
   title: 'Consejería Cristiana - Clase 7',
   subtitle: 'Cómo se producen los problemas II y El Cambio',
-  totalSlides: 12,
+  totalSlides: 11,
   slides: [
     {
       id: 'c7-s1-intro',
@@ -14,7 +14,7 @@ export const COUNSELING_LESSON: Lesson = {
       subtitle: 'Obstáculos y Frustración',
       visual: {
         type: 'image',
-        source: 'https://images.unsplash.com/photo-1505934333218-8fe21ff88d6a?auto=format&fit=crop&q=80&w=1920',
+        source: 'https://cdn.myportfolio.com/d435fa58-d32c-4141-8a15-0f2bfccdea41/f3028127-b198-4692-9c0f-c770c9e032d5_rw_1920.jpg?h=3f447481ba91cd39dd43c9aea1fd65e4',
         position: 'background',
         effect: 'overlay-dark'
       },
@@ -245,86 +245,66 @@ export const COUNSELING_LESSON: Lesson = {
       }
     },
     {
-      id: 'c7-s10-case-simulator',
-      type: 'mirror-case-simulator',
-      title: 'Laboratorio: Metas y Ansiedad',
-      subtitle: 'Analizando el círculo de responsabilidad',
-      visual: { type: 'icon', source: 'Search' },
-      mirrorCases: [
+      id: 'c7-s10-trivia',
+      type: 'trivia-quiz',
+      title: 'Repaso de la Lección',
+      subtitle: 'Pon a prueba tu conocimiento',
+      visual: { type: 'icon', source: 'BrainCircuit' },
+      trivia: [
         {
-          id: 'case-madre',
-          title: 'La Madre Frustrada',
-          icon: 'UserMinus',
-          steps: [
-            {
-              id: 'm-s1',
-              context: 'Una madre se amarga y se siente amenazada personalmente cuando sus hijos no responden bien a su disciplina.',
-              question: '¿Por qué experimenta esta frustración y amenaza?',
-              options: [
-                { id: 'a', text: 'Porque sus hijos son inusualmente rebeldes', points: 0, feedback: 'Incorrecto. El problema central está en su propia meta, no en la conducta de los hijos.', biblicalRefs: [] },
-                { id: 'b', text: 'Porque su meta (la respuesta de los hijos) está fuera de su control', points: 2, feedback: '¡Correcto! Ha puesto su seguridad en un resultado que no puede garantizar.', biblicalRefs: ['Pr 4:23'] },
-                { id: 'c', text: 'Porque no está usando las técnicas correctas', points: 0, feedback: 'Incorrecto. Incluso con técnicas perfectas, no puede controlar el libre albedrío de otro.', biblicalRefs: [] }
-              ]
-            },
-            {
-              id: 'm-s2',
-              context: 'Ella necesita cambiar su manera de pensar para no vivir con ansiedad básica.',
-              question: '¿Cuál debería ser su nueva meta bíblica?',
-              options: [
-                { id: 'a', text: 'Actuar responsablemente en la disciplina, dejando el resultado a Dios', points: 2, feedback: 'Exacto. Esta meta está dentro de su círculo de responsabilidad.', biblicalRefs: ['1 Co 3:6'] },
-                { id: 'b', text: 'Ignorar la conducta de sus hijos para no frustrarse', points: 0, feedback: 'Incorrecto. Eso sería irresponsabilidad, lo cual genera culpa real.', biblicalRefs: [] }
-              ]
-            }
+          question: '¿Qué emoción se produce principalmente cuando nos fijamos una meta inalcanzable (perfeccionismo)?',
+          options: [
+            'Resentimiento',
+            'Culpa',
+            'Ansiedad Paralizante',
+            'Alegría'
           ],
-          summary: {
-            need: 'Significancia a través de la maternidad.',
-            belief: 'Soy valiosa solo si mis hijos se crían perfectamente.',
-            goal: 'Controlar la respuesta de sus hijos (meta inalcanzable).',
-            conduct: 'Amargura, ansiedad y presión excesiva sobre los hijos.',
-            alternative: 'Encontrar valor en ser una hija de Dios responsable, disciplinando bíblicamente sin depender del resultado.',
-            biblicalSupport: 'Gá 6:4-5'
-          }
+          correctAnswerIndex: 1,
+          explanation: 'Cuando la meta es imposible de alcanzar, el fracaso es inevitable. La persona asume la culpa y se siente inútil.'
+        },
+        {
+          question: 'En el modelo bíblico, ¿cuál es el verdadero problema subyacente que debemos cambiar en la consejería?',
+          options: [
+            'La motivación de la persona',
+            'Las circunstancias externas',
+            'El Supuesto Básico (creencias)',
+            'Las necesidades básicas'
+          ],
+          correctAnswerIndex: 2,
+          explanation: 'La clave del cambio está en el Supuesto Básico. Debemos cambiar la idea de que necesitamos algo fuera de Dios para tener valor.'
+        },
+        {
+          question: '¿Qué sucede cuando fijamos metas que están fuera de nuestro "Círculo de Responsabilidad" (ej. cambiar a otros)?',
+          options: [
+            'Generan Ansiedad Básica porque no están garantizadas',
+            'Producen culpa real que se cura con arrepentimiento',
+            'Nos ayudan a ser más empáticos',
+            'Garantizan el éxito a largo plazo'
+          ],
+          correctAnswerIndex: 0,
+          explanation: 'Las metas de resultados externos (fuera de nuestro control) generan Ansiedad Básica porque no podemos garantizarlas con nuestro esfuerzo.'
+        },
+        {
+          question: 'En el camino a la neurosis, ¿qué etapa se caracteriza por renunciar a la meta y desarrollar síntomas para proteger la autoestima?',
+          options: [
+            'Preneurosis',
+            'Psicosis',
+            'Neurosis',
+            'Lucha constante'
+          ],
+          correctAnswerIndex: 2,
+          explanation: 'En la etapa de Neurosis, la persona renuncia a la meta y desarrolla síntomas (fobias, compulsiones) para proteger la poca autoestima que le queda.'
         }
       ]
     },
     {
-      id: 'c7-s11-switch',
-      type: 'internal-switch',
-      title: 'DEL SÍNTOMA A LA VERDAD',
-      subtitle: 'Cambiando el Supuesto Básico',
-      visual: { type: 'icon', source: 'Zap' },
-      interaction: {
-        type: 'grid-cards',
-        revealItems: [
-          { title: 'El Obstáculo', text: 'Frustración', icon: 'Barrier', longContent: 'Identifica qué está bloqueando tu meta y qué emoción produce (Culpa, Resentimiento, Ansiedad).' },
-          { title: 'El Síntoma', text: 'Falsa Seguridad', icon: 'ShieldAlert', longContent: 'Reconoce si estás usando síntomas o retracción para protegerte del dolor del fracaso.' },
-          { title: 'La Mentira', text: 'Dependencia errada', icon: 'FileQuestion', longContent: 'Descubre el supuesto falso: ¿Qué crees que necesitas (aparte de Dios) para tener valor?' },
-          { title: 'La Verdad', text: 'Renovación', icon: 'RefreshCw', longContent: 'Cambia tu mente: Solo Cristo satisface. Fija metas de obediencia dentro de tu control.' }
-        ]
-      },
-      switchData: {
-        situation: 'Cuando enfrento un obstáculo que me frustra profundamente...',
-        trigger: 'Frustración / Dolor',
-        options: {
-          deficit: {
-            text: 'Busco protegerme, me retraigo o desarrollo síntomas para no sufrir más.',
-            feedback: 'Entras en un estado neurótico. Sobrevives, pero dejas de vivir plenamente.'
-          },
-          expression: {
-            text: 'Examino mi supuesto básico, reoriento mi meta hacia la obediencia y confío en Dios.',
-            feedback: 'Enfrentas el dolor con la verdad. Creces en madurez y experimentas la vida abundante en Cristo.'
-          }
-        }
-      }
-    },
-    {
-      id: 'c7-s12-completion',
+      id: 'c7-s11-completion',
       type: 'completion',
       title: 'Clase 7 Concluida',
       subtitle: '¡Excelente Trabajo!',
       visual: {
         type: 'image',
-        source: 'https://images.unsplash.com/photo-1505934333218-8fe21ff88d6a?auto=format&fit=crop&q=80&w=1920',
+        source: 'https://cdn.myportfolio.com/d435fa58-d32c-4141-8a15-0f2bfccdea41/f3028127-b198-4692-9c0f-c770c9e032d5_rw_1920.jpg?h=3f447481ba91cd39dd43c9aea1fd65e4',
         position: 'background'
       },
       content: '“La transformación no depende de renovar nuestros sentimientos, ni nuestra conducta, ni nuestras circunstancias, sino nuestra mente.”'
